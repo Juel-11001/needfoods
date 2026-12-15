@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use App\Category;
 use App\Products_categories;
 use Auth;
@@ -72,7 +73,7 @@ class BackCategoriesController extends Controller
         if($request->hasFile('photo')){
             $file = $request->file('photo');
             $file_extension = $file->getClientOriginalExtension();
-            $random_string = str_random(12);
+            $random_string = Str::random(12);
             $file_name = $random_string.'.'.$file_extension;
             $destination_path = 'image/banner/';
             $request->file('photo')->move($destination_path, $file_name);
@@ -83,7 +84,7 @@ class BackCategoriesController extends Controller
             if($request->hasFile('icon')){
             $file = $request->file('icon');
             $file_extension = $file->getClientOriginalExtension();
-            $random_string = str_random(12);
+            $random_string = Str::random(12);
             $file_name = $random_string.'.'.$file_extension;
             $destination_path = 'image/banner/';
             $request->file('icon')->move($destination_path, $file_name);
@@ -127,7 +128,7 @@ class BackCategoriesController extends Controller
         if($request->hasFile('photo')){
             $file = $request->file('photo');
             $file_extension = $file->getClientOriginalExtension();
-            $random_string = str_random(12);
+            $random_string = Str::random(12);
             $file_name = $random_string.'.'.$file_extension;
             $destination_path = 'image/banner/';
             $request->file('photo')->move($destination_path, $file_name);
@@ -139,7 +140,7 @@ class BackCategoriesController extends Controller
          if($request->hasFile('icon')){
             $file = $request->file('icon');
             $file_extension = $file->getClientOriginalExtension();
-            $random_string = str_random(12);
+            $random_string = Str::random(12);
             $file_name = $random_string.'.'.$file_extension;
             $destination_path = 'image/banner/';
             $request->file('icon')->move($destination_path, $file_name);
@@ -215,7 +216,7 @@ class BackCategoriesController extends Controller
         if($request->hasFile('photo')){
             $file = $request->file('photo');
             $file_extension = $file->getClientOriginalExtension();
-            $random_string = str_random(12);
+            $random_string = Str::random(12);
             $file_name = $random_string.'.'.$file_extension;
             $destination_path = 'image/banner/';
             $request->file('photo')->move($destination_path, $file_name);
@@ -227,7 +228,7 @@ class BackCategoriesController extends Controller
         if($request->hasFile('icon')){
             $file = $request->file('icon');
             $file_extension = $file->getClientOriginalExtension();
-            $random_string = str_random(12);
+            $random_string = Str::random(12);
             $file_name = $random_string.'.'.$file_extension;
             $destination_path = 'image/banner/';
             $request->file('icon')->move($destination_path, $file_name);
@@ -263,7 +264,7 @@ class BackCategoriesController extends Controller
           if($request->hasFile('photo')){
             $file = $request->file('photo');
             $file_extension = $file->getClientOriginalExtension();
-            $random_string = str_random(12);
+            $random_string = Str::random(12);
             $file_name = $random_string.'.'.$file_extension;
             $destination_path = 'image/banner/';
             $request->file('photo')->move($destination_path, $file_name);
@@ -274,7 +275,7 @@ class BackCategoriesController extends Controller
             if($request->hasFile('icon')){
             $file = $request->file('icon');
             $file_extension = $file->getClientOriginalExtension();
-            $random_string = str_random(12);
+            $random_string = Str::random(12);
             $file_name = $random_string.'.'.$file_extension;
             $destination_path = 'image/banner/';
             $request->file('icon')->move($destination_path, $file_name);
