@@ -13,7 +13,7 @@ use App\Products_categories;
 use Auth;
 use Image;
 use DB;
-use Yajra\Datatables\Datatables;
+use Yajra\DataTables\Facades\DataTables;
 
 class BackProductsController extends Controller
 {

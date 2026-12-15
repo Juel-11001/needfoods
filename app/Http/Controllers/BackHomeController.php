@@ -6,7 +6,6 @@ use Illuminate\Http\Request;
 use App\Order;
 use App\Product;
 use App\Category;
-use App\Charts\SampleChart;
 
 use DB;
 
@@ -47,14 +46,6 @@ class BackHomeController extends Controller
       }
     }
 
-    $chart = new SampleChart;
-    $chart->labels($alldates);
-    $chart->dataset('Daily Orders', 'line', $totalorders)
-          ->color("rgb(255, 99, 132)")
-          ->backgroundcolor("rgb(255, 99, 132)")
-          ->fill(false)
-          ->linetension(0.1);
-
     $totalproduct = Product::count('id');
     $totalqty = Product::sum('qty');
     $totalorder = Order::count('id');
@@ -69,7 +60,8 @@ class BackHomeController extends Controller
     //dd($canceledorders);
 
     return view('back-end.deshboard',[
-      'chart' => $chart,
+      'chartLabels' => $alldates,
+      'chartData' => $totalorders,
       'totalproduct' => $totalproduct,
       'totalqty' => $totalqty,
       'totalorder' => $totalorder,

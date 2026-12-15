@@ -232,7 +232,7 @@ Deshboard
           <div class="card-body">
             <div class="row">
               <div class="col-md-12">
-                {!! $chart->container() !!}
+                <canvas id="monthlyOrdersChart" height="100"></canvas>
               </div>
               <!-- /.col -->
             </div>
@@ -255,5 +255,26 @@ Deshboard
 
 @endsection
 @section('links')
-{!! $chart->script() !!}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var ctx = document.getElementById('monthlyOrdersChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: @json($chartLabels),
+      datasets: [{
+        label: 'Daily Orders',
+        data: @json($chartData),
+        borderColor: 'rgb(255, 99, 132)',
+        backgroundColor: 'rgb(255, 99, 132)',
+        fill: false,
+        lineTension: 0.1
+      }]
+    },
+    options: {
+      responsive: true
+    }
+  });
+});
+</script>
 @endsection

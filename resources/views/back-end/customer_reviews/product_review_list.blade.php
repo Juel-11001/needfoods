@@ -33,8 +33,8 @@ Customer Product Reviews
                         @foreach($reviews as $key => $review)
                         <tr>
                             <td>{{$key+1}}</td>
-                            <td>{{$review->product->title}}</td>
-                            <td>{{$review->customer->name}}</td>
+                            <td>{{$review->product?->title ?? 'N/A'}}</td>
+                            <td>{{$review->customer?->name ?? 'N/A'}}</td>
                             <td>{{$review->comment}}</td>
                             <td><a href="{{URL::to('/admin/product_reviews/delete/'.$review->id)}}" class="btn btn-danger">Delete</a></td>
                             
